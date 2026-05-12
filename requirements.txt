@@ -1,0 +1,8 @@
+ddgs==9.14.2
+faster_whisper==1.2.1
+newspaper4k==0.1.0.7
+numpy==1.23.5
+ollama==0.6.2
+piper_tts==1.4.2
+pvrecorder==1.2.7
+sounddevice==0.5.5

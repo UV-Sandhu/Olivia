@@ -1,0 +1,12 @@
+# models directory where stt and tts models are stored
+models/
+
+# the python virtual environment
+.venv/
+
+# python cache files
+__pycache__/
+*.pyc
+
+# testing file
+testing.py
