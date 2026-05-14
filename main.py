@@ -4,31 +4,38 @@ import ear
 import mouth
 from sys import exit as end
 
-def main():
-    try:
-        res = brain.process_batch("Greet the user in less than 10 words")
-        mouth.speak(res)
-        while True:
-            print("\nlistening...         ", end="\r")
-            audio = ear.listen()
 
-            print("transcribing...         ", end="\r")
-            prompt = stt.transcribe_audio(audio)
-            # prompt = input("\n>>> ")
-            
-            print(f"You said: \"{prompt}\"")
+class Olivia:
+    def __init__(self):
+        self._brain = brain.Brain()
+        self._stt = stt.speech_to_text()
+        self._ear = ear.Ear()
+        self._mouth = mouth.Mouth()
 
-            print("thinking...           ", end="\r")
-            res = brain.process_batch(prompt)
+    def start_rolling(self):
+        try:
+            res = self._brain.process_batch("Tell me if you're online in less than 5 words.")
+            self._mouth.speak(res)
 
-            print("Assistant_4: ", end="")
-            print(res)
+            while True:
+                print("\nlistening...         ", end="\r")
+                audio = self._ear.listen()
 
-            mouth.speak(res)
-            print()
+                print("transcribing...         ", end="\r")
+                prompt = self._stt.transcribe_audio(audio)
+                # prompt = input("\n>>> ")
+                
+                print(f"You said: \"{prompt}\"")
 
-    except KeyboardInterrupt:
-        print("\nExiting...            ")
-        end()
+                print("thinking...           ", end="\r")
+                res = self._brain.process_batch(prompt)
 
-main()
+                print("Assistant_4: ", end="")
+                print(res)
+
+                self._mouth.speak(res)
+                print()
+
+        except KeyboardInterrupt:
+            print("\nExiting...            ")
+            end()
