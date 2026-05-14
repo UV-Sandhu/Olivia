@@ -13,8 +13,9 @@ class Olivia:
         self._mouth = mouth.Mouth()
 
     def start_rolling(self):
+        self._brain.init_model("gemma4:e4b", "helpful assistant")
         try:
-            res = self._brain.process_batch("Tell me if you're online in less than 5 words.")
+            res = self._brain.process_batch("Tell me if you're online in less than 10 words.")
             self._mouth.speak(res)
 
             while True:
