@@ -10,3 +10,6 @@ __pycache__/
 
 # testing file
 testing.py
+
+# .env file
+.env
