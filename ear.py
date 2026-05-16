@@ -4,7 +4,7 @@ from numpy import array, int16, float32
 
 class Ear:
     def __init__(self):
-        self._volume_threshold = 700
+        self._volume_threshold = 250
         self._frame_length = 512
         self._recorder = pvrecorder.PvRecorder(device_index=-1, frame_length=self._frame_length)
         self._recorder.start()
