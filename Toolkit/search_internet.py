@@ -2,7 +2,7 @@ import newspaper
 from ddgs.ddgs import DDGS
 
 def search_internet(query):
-    print(f"searching the internet... {query}", end='\r')
+    print(f"searching the internet... {query}")
     results = DDGS().text(query=query, max_results = 3)
     data = []
     for result in results:
