@@ -1,6 +1,5 @@
 from dotenv import load_dotenv
 from json import loads
-from os import getenv
 import subprocess
 
 load_dotenv()
@@ -29,4 +28,3 @@ def list_applications() -> dict:
     except Exception as e:
         print(e)
         return {}
-list_applications()
