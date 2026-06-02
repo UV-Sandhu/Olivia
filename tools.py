@@ -16,21 +16,13 @@ class Tools:
 
     def search_internet(self, query:str):
         """
-        Search the internet for real-time information, news, or up-to-date facts.
-        Args:
-            query: The detailed search string to look up on the web.
-        Returns:
-            A string containing the scraped text from the web results.
+        Search the internet with a query.
         """
         return search_internet.search_internet(query)
     
     def open_application(self, app_name:str):
         """
-        Use to open an application on the system.
-        Args:
-            app_name: name of the app requested by the user.
-        Returns:
-            A string indicating if the app was succesfully launched or not.
+        Open a desktop application by name.
         """
         return open_application.open_application(app_name)
     
