@@ -9,6 +9,7 @@ class Brain:
         self._model = ""
         self._thinking_power = False
         self._messages = []
+        self._temperature = 0.3
         self._tools = Tools()
         self._tools_list = self._tools.get_tools_list()
 
@@ -59,9 +60,9 @@ class Brain:
                             stream=False,
                             think=self._thinking_power,
                             tools=self._tools_list,
-                            options={"temperature": 0})
+                            options={"temperature": self._temperature})
         
-        content = response['message']['content']
+        content = response.message.content
 
         # handling tool calls
         if response.message.tool_calls:
@@ -90,12 +91,17 @@ class Brain:
                             stream=False,
                             think=self._thinking_power,
                             tools=self._tools_list,
-                            options={"temperature": 0})
+                            options={"temperature": self._temperature})
             
-            content = response['message']['content']
+            content = response.message.content
+            
+            for msg in self._messages:
+                if msg['role'] == 'tool' and msg['name'] == 'search_internet':
+                    msg['content'] = "Removed the result to conserve space."
 
-        if content == "Code1":
-            return
+
+        if "Code1" in content or "Code1." in content:
+            return ""
         
         # adding the response to self._messages
         self._messages.append({'role': 'assistant',
@@ -103,6 +109,12 @@ class Brain:
         
         # does not let the self._messages array to store dialogues forever
         while len(self._messages) > 11:
+            # removes the oldest user prompt.
             self._messages.pop(1)
-        
+            # removes the corresponding responses.
+            
+            while len(self._messages) > 1 and self._messages[1]['role'] != 'user':
+                self._messages.pop(1)
+                
+
         return content
